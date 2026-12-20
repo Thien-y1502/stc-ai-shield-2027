@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STC AI Shield &amp; Builders Challenge 2027 — PTIT Ho Chi Minh City</title>
+  <meta name="description" content="A proctored 24-hour university deep-tech hackathon hosted by the Science and Technology Club (STC) at PTIT Ho Chi Minh City: AI Safety, Quantum-AI for UN SDGs, Web3 &amp; Post-Quantum Security, and Multimodal AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-card: #0e1526;
+      --bg-card-hover: #131d33;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-accent: rgba(56, 189, 248, 0.45);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% -5%, rgba(56, 189, 248, 0.14), transparent 60%),
+        radial-gradient(800px 450px at 85% 5%, rgba(129, 140, 248, 0.13), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0284c7, #6366f1);
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.3);
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.18s ease;
+    }
+    nav a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #fff;
+      box-shadow: 0 6px 24px rgba(14, 165, 233, 0.28);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px rgba(14, 165, 233, 0.4);
+    }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: rgba(15, 23, 42, 0.55);
+    }
+    .btn-ghost:hover {
+      border-color: var(--border-accent);
+      background: rgba(30, 41, 59, 0.7);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 82px 0 64px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7dd3fc;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      margin-bottom: 22px;
+    }
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+    h1 {
+      font-size: clamp(2.15rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 880px;
+      margin: 0 auto 20px;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 55%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      max-width: 740px;
+      margin: 0 auto 32px;
+      font-size: 1.06rem;
+      color: var(--text-muted);
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+
+    /* Key Metrics */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      text-align: left;
+    }
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .metric-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .metric-lbl {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+    }
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .section-desc {
+      max-width: 700px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 34px;
+    }
+
+    /* Track Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .card:hover {
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+    }
+    .track-num {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    .t1 { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; }
+    .t2 { background: rgba(129, 140, 248, 0.16); color: #c7d2fe; }
+    .t3 { background: rgba(52, 211, 153, 0.14); color: #6ee7b7; }
+    .t4 { background: rgba(251, 191, 36, 0.14); color: #fde68a; }
+    .card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .card ul {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+    .card ul li::before {
+      content: "→ ";
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .step {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .step-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--emerald);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .step h4 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .step p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Rules & Integrity Box */
+    .integrity-box {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.08), rgba(99, 102, 241, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 16px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+    .check-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .check-icon {
+      color: var(--emerald);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Partner CTA */
+    .cta-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      border-radius: 18px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .contact-card {
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      font-size: 0.88rem;
+    }
+    .contact-card div {
+      margin-bottom: 8px;
+      color: #cbd5e1;
+    }
+    .contact-card a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .contact-card a:hover { text-decoration: underline; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 34px 0 48px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .metrics, .timeline { grid-template-columns: repeat(2, 1fr); }
+      .grid-2, .grid-3, .integrity-box, .cta-panel { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+    @media (max-width: 560px) {
+      .metrics, .timeline { grid-template-columns: 1fr; }
+      .hero { padding: 56px 0 44px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">STC</span>
+        <span>AI Shield &amp; Builders 2027</span>
+      </a>
+      <nav>
+        <a href="#tracks">Tracks</a>
+        <a href="#protocol">Anti-Cheat Protocol</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#partners">Partners &amp; Grants</a>
+      </nav>
+      <a href="#partners" class="btn btn-primary">Partner With Us</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="border-top: none;">
+      <div class="container">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Partner &amp; Grant Intake Open · Finals: July 17–18, 2027 · PTIT Ho Chi Minh City
+        </div>
+        <h1>
+          STC <span class="gradient-text">AI Shield &amp; Builders</span> Challenge 2027
+        </h1>
+        <p class="hero-sub">
+          A rigorous, proctored 24-hour university deep-tech hackathon hosted by the
+          <strong>Science and Technology Club (STC)</strong> at the
+          <strong>Posts and Telecommunications Institute of Technology – Ho Chi Minh City Campus (PTIT HCM)</strong>,
+          uniting undergraduate engineers across AI Safety, Quantum–AI for UN SDGs, Web3 &amp; Post-Quantum Security, and Multimodal AI.
+        </p>
+        <div class="hero-actions">
+          <a href="/STC_AI_Shield_2027_Sponsorship_Deck_10Slides.pdf" target="_blank" rel="noopener" class="btn btn-primary">Download 10-Slide Sponsorship Deck (PDF)</a>
+          <a href="#tracks" class="btn btn-ghost">Explore 4 Technical Tracks</a>
+        </div>
+
+        <div class="metrics">
+          <div class="metric-card">
+            <div class="metric-val">100–200</div>
+            <div class="metric-lbl">CS, AI &amp; Cybersecurity registrants across PTIT HCM &amp; Thu Duc campuses</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">15 Teams</div>
+            <div class="metric-lbl">Interviewed finalist teams (45 builders, max 3/team) in the 24h proctored finals</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">100% Open</div>
+            <div class="metric-lbl">MIT / Apache-2.0 GitHub repositories + live Vercel deployments with 60s QR demos</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">Sep 2027</div>
+            <div class="metric-lbl">Top vetted prototypes showcased at PTIT HCM Freshman Orientation Exhibition</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tracks">
+      <div class="container">
+        <div class="section-tag">Four Technical Tracks</div>
+        <h2>Real Engineering Problems. Zero Generic Chatbots.</h2>
+        <p class="section-desc">
+          Every competing team selects one of four deep-tech tracks designed for measurable engineering benchmarks, open-source community value, and live interactive demonstrations.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <span class="track-num t1">TRACK 01 · AI SAFETY &amp; INFOSEC</span>
+            <h3>AI Safety, Red-Teaming &amp; Defensive Cybersecurity</h3>
+            <p>Leveraging PTIT HCM's national Information Security specialization to build verifiable defenses against real-world AI threats in Vietnam.</p>
+            <ul>
+              <li>Vietnamese prompt-injection &amp; PII leakage guardrails</li>
+              <li>Real-time voice deepfake &amp; financial anti-scam detection</li>
+              <li>Automated source-code vulnerability &amp; secret auditing agents</li>
+              <li>Outputs contributed to an open Vietnamese AI Safety Benchmark</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="track-num t2">TRACK 02 · QUANTUM &amp; AI (UN SDGs)</span>
+            <h3>Quantum Computing &amp; Quantum–AI for UN SDGs</h3>
+            <p>Bridging the quantum divide in Southeast Asia through hybrid Quantum Machine Learning, circuit synthesis, and optimization tied to UN Sustainable Development Goals.</p>
+            <ul>
+              <li>Clean energy &amp; smart-grid optimization (SDG 7)</li>
+              <li>Resilient digital infrastructure &amp; post-quantum readiness (SDG 9)</li>
+              <li>Healthcare, education &amp; climate modeling use cases (SDG 3, 4, 13)</li>
+              <li>Open QML &amp; circuit synthesis starter labs on GitHub</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="track-num t3">TRACK 03 · WEB3 &amp; PUBLIC GOODS</span>
+            <h3>Web3, Privacy &amp; Post-Quantum Security</h3>
+            <p>Aligned with open-source public-good principles (Censorship Resistance, Open Source, Privacy, Security) and verifiable autonomous AI agents on-chain.</p>
+            <ul>
+              <li>Autonomous AI agents on Solana Devnet/Mainnet rails</li>
+              <li>Zero-Knowledge (ZKP), privacy-preserving &amp; PQC-resilient tooling</li>
+              <li>Smart-contract automated security verification &amp; auditing</li>
+              <li>Non-commercial open-source releases under MIT / Apache-2.0</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="track-num t4">TRACK 04 · MULTIMODAL AI</span>
+            <h3>Multimodal AI &amp; Interactive Production Systems</h3>
+            <p>High-usability voice, vision, and cross-modal AI applications deployed live on Vercel so judges and campus visitors can test every prototype in 60 seconds.</p>
+            <ul>
+              <li>Real-time audio, vision &amp; accessibility assistants</li>
+              <li>Interactive student productivity &amp; campus companion tools</li>
+              <li>Production-deployed Next.js / Vercel web apps with live QR demos</li>
+              <li>Built for seamless showcase at PTIT HCM's September exhibition</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="protocol">
+      <div class="container">
+        <div class="section-tag">Verification &amp; Fairness</div>
+        <h2>Strict 3-Stage Anti-Cheat Protocol</h2>
+        <p class="section-desc">
+          Designed to eliminate pre-built submissions, ghost coders, and slide-only pitches—guaranteeing fair competition and verifiable engineering outputs for our partners.
+        </p>
+
+        <div class="integrity-box">
+          <div>
+            <h3 style="font-size: 1.25rem; margin-bottom: 12px;">Built for Authentic Student Engineering</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 16px;">
+              Teams are capped at <strong>3 members maximum</strong>. Every finalist team must pass an individual technical interview before earning one of the 15 seats in the proctored 24-hour finals at PTIT HCM.
+            </p>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              At kickoff, organizers provision clean GitHub repositories. All final scores are evaluated by 8 independent academic and industry judges via live execution, code audit, and oral defense.
+            </p>
+          </div>
+          <ul class="check-list">
+            <li><span class="check-icon">✓</span><span><strong>Individual Technical Interviews:</strong> Every team member is verified on system design before entering the Top 15.</span></li>
+            <li><span class="check-icon">✓</span><span><strong>Clean Organizer GitHub Repos:</strong> Fresh repositories issued at Hour 0—zero pre-written codebases allowed.</span></li>
+            <li><span class="check-icon">✓</span><span><strong>4-Hour Commit Audits:</strong> Continuous git history + on-site student ID verification across the 24-hour sprint.</span></li>
+            <li><span class="check-icon">✓</span><span><strong>60-Second Live QR Demo:</strong> Every finalist deploys live on Vercel for instant hands-on testing by judges.</span></li>
+            <li><span class="check-icon">✓</span><span><strong>Live Code Defense:</strong> Judges inspect commits and question members directly on their implementation.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule">
+      <div class="container">
+        <div class="section-tag">2027 Roadmap</div>
+        <h2>Milestone Timeline</h2>
+        <p class="section-desc">
+          Public registration opens only after all partner grants and technical resources are formally confirmed.
+        </p>
+        <div class="timeline">
+          <div class="step">
+            <div class="step-date">JAN – MAY 2027</div>
+            <h4>Partner Lock &amp; Starter Kits</h4>
+            <p>Confirm international grants, quantum/AI partners, open-source bilingual starter kits, and 8 track judges.</p>
+          </div>
+          <div class="step">
+            <div class="step-date">JUN 1 – JUN 25, 2027</div>
+            <h4>Public Launch &amp; Online Round</h4>
+            <p>Single unified launch across PTIT HCM &amp; neighboring Thu Duc campuses. 100–200 students submit technical proposals.</p>
+          </div>
+          <div class="step">
+            <div class="step-date">JUN 26 – JUL 5, 2027</div>
+            <h4>Interviews &amp; Workshops</h4>
+            <p>Pre-hackathon technical onboarding workshops and live interviews selecting the Top 15 finalist teams (45 builders).</p>
+          </div>
+          <div class="step">
+            <div class="step-date">JUL 17–18 &amp; SEP 2027</div>
+            <h4>24h Finals &amp; Campus Showcase</h4>
+            <p>Proctored 24-hour finals &amp; awards at PTIT HCM, 7-day Impact Report, followed by September Freshman Orientation Exhibition.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="partners">
+      <div class="container">
+        <div class="cta-panel">
+          <div>
+            <div class="section-tag">Partner &amp; Grant Inquiries</div>
+            <h2 style="margin-bottom: 12px;">Support Vietnam's Next Generation of Deep-Tech Builders</h2>
+            <p style="color: var(--text-muted); font-size: 0.93rem; margin-bottom: 18px;">
+              We maintain strict <strong>1-to-1 cost-bucket transparency</strong> (zero overlap across grants), university-hosted campus space in Thu Duc City, Ho Chi Minh City, compliant international fiscal sponsorship via HCB (501(c)(3)), and a <strong>7-day Post-Event Impact Report</strong> delivering every public GitHub repository, live demo URL, and structured developer UX feedback.
+            </p>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <a href="mailto:n23dcat028@student.ptithcm.edu.vn?subject=Partnership%20Inquiry%20-%20STC%20AI%20Shield%20%26%20Builders%20Challenge%202027" class="btn btn-primary">Email Institutional Contact</a>
+              <a href="https://github.com/Thien-y1502" target="_blank" rel="noopener" class="btn btn-ghost">Organizer GitHub</a>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div style="font-weight: 700; color: #fff; font-size: 0.95rem; margin-bottom: 12px;">Lead Organizer Contact</div>
+            <div><strong>Bui Phi Hung</strong></div>
+            <div>President, Science and Technology Club (STC)</div>
+            <div>Posts and Telecommunications Institute of Technology – Ho Chi Minh City Campus (PTIT HCM), Vietnam</div>
+            <div style="margin-top: 12px;">
+              <strong>Academic:</strong> <a href="mailto:n23dcat028@student.ptithcm.edu.vn">n23dcat028@student.ptithcm.edu.vn</a>
+            </div>
+            <div>
+              <strong>Technical:</strong> <a href="mailto:phihungktsx@gmail.com">phihungktsx@gmail.com</a>
+            </div>
+            <div>
+              <strong>Profiles:</strong>
+              <a href="https://github.com/Thien-y1502" target="_blank" rel="noopener">GitHub</a> ·
+              <a href="https://www.linkedin.com/in/albertpotter0205/" target="_blank" rel="noopener">LinkedIn</a> ·
+              <a href="https://orcid.org/0009-0002-0292-1017" target="_blank" rel="noopener">ORCID</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Science and Technology Club (STC) · PTIT Ho Chi Minh City, Vietnam · Non-Profit Student Academic &amp; Open-Source Initiative
+    </div>
+  </footer>
+</body>
+</html>
